@@ -298,6 +298,11 @@
                             <label class="text-xs font-bold">Truck Nº:</label>
                             <input id="dn-truck" class="w-full border p-2 rounded text-sm" placeholder="Truck Number">
                         </div>
+
+                        <div class="md:col-span-2">
+                            <label class="text-xs font-bold">Note / Remarks:</label>
+                            <textarea id="dn-note" rows="3" class="w-full border p-2 rounded text-sm" placeholder="Add note or special instruction"></textarea>
+                        </div>
                     </div>
 
                     <!-- ITEMS TABLE -->
@@ -731,6 +736,7 @@
                 document.getElementById("dn-purchase-no").value = "";
                 document.getElementById("dn-doc-no").value = "";
                 document.getElementById("dn-truck").value = "";
+                document.getElementById("dn-note").value = "";
                 initDNForm();
             }
 
@@ -745,6 +751,7 @@
                     phone: document.getElementById("dn-phone").value.trim(),
                     docNo: document.getElementById("dn-doc-no").value.trim(),
                     truck: document.getElementById("dn-truck").value.trim(),
+                    note: document.getElementById("dn-note").value.trim(),
                     items: []
                 };
 
@@ -797,6 +804,7 @@
                 document.getElementById("dn-phone").value = note.phone || "";
                 document.getElementById("dn-doc-no").value = note.docNo || "";
                 document.getElementById("dn-truck").value = note.truck || "";
+                document.getElementById("dn-note").value = note.note || "";
 
                 const tbody = document.getElementById("dn-items-tbody");
                 tbody.innerHTML = "";
@@ -931,7 +939,7 @@
         </table>
 
         <div class="print-notes">
-            Note:<br>
+            ${note.note ? `Note:<br>${escapeHTML(note.note)}<br><br>` : ""}
             Truck Nº : ${escapeHTML(note.truck)}
         </div>
 
